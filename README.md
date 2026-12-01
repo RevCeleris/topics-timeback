@@ -1,6 +1,6 @@
 # Topics Hub with Timeback Machine™
 
-Your Claude chats and files pile up fast. Topics Hub files them under the subjects you keep coming back to. Timeback Machine™ checks your work every day, files what is new, suggests a hub when a subject keeps coming up, and suggests ways to automate work you keep repeating, with an estimate of the time it would give back. Nothing happens until you approve it.
+Your Claude chats and files pile up fast. Topics Hub files them under the subjects you keep coming back to. Timeback Machine™ reads the trail your daily work leaves and recommends AI-forward process changes, each scored in time, money and customer trust. Along the way it files what is new and suggests a hub when a subject keeps coming up. Nothing happens until you approve it.
 
 Free for personal use. Get it at https://doovli.app/topics-hub.html
 
