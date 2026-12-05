@@ -1,5 +1,5 @@
 {
-  "version": "1.13.0",
-  "notes": "Ready for a work Claude account: setup asks whether this is your own account or your employer's. In a work account, when the daily check finds something that looks like an invention, it first checks the prior inventions you imported into your Inventions Tracker, and if one is similar it asks whether to bring it here, link the new work to it, or record it as different work. Your topics, hubs and answers carry over.",
+  "version": "1.13.1",
+  "notes": "Fixes hub conversations: when Claude cannot answer in the view you are using, Send now keeps your message and says why instead of clearing it, and a conversation waiting on Claude shows a Get Claude's reply button. Your topics, hubs and answers carry over.",
   "url": "https://doovli.app/topics-hub.html"
 }
