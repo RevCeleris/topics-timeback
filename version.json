@@ -1,5 +1,4 @@
 {
-  "version": "1.13.1",
-  "notes": "Fixes hub conversations: when Claude cannot answer in the view you are using, Send now keeps your message and says why instead of clearing it, and a conversation waiting on Claude shows a Get Claude's reply button. Your topics, hubs and answers carry over.",
-  "url": "https://doovli.app/topics-hub.html"
+  "version": "1.16.1",
+  "notes": "Fixes hub conversations: when Claude cannot answer in the view you are using, Send now keeps your message and says why instead of clearing it, and a conversation waiting on Claude shows a Get Claude's reply button. Your topics, hubs and answers carry over."
 }

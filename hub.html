@@ -100,7 +100,7 @@ footer{padding:20px 28px 40px;color:var(--muted);font-size:13px}
 <footer id="foot"></footer>
 <script>
 {
-const APP="2.3.1";
+const APP="2.4.1";
 const S={hub:null,set:{},prefs:{},piState:{},answers:{},decisions:{},convos:{},moveState:{},tbmState:{},db:null,sample:null,mcp:null,view:"overview",convo:null,busy:false,filter:"all",q:"",syncT:null,draft:{}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -151,7 +151,7 @@ function render(){
   renderNav();
   const ae=document.activeElement;if(ae&&$("main").contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)&&ae.id!=="dsearch"&&!S.force){S.pending=true;return}
   S.force=false;S.pending=false;renderMain();
-  $("foot").textContent="Topic Hub version "+APP+(h.updated?". Content updated "+h.updated:"")+". Kept current by Timeback Machine™ every day and whenever you press Refresh now. Part of Topics Hub with Timeback Machine™, free for personal use under CC BY-NC 4.0. Private to you until you share it.";
+  $("foot").textContent="Topic Hub version "+APP+(h.updated?". Content updated "+h.updated:"")+". Kept current by Timeback Machine™ every day and whenever you press Refresh now. Part of Topics Hub with Timeback Machine™. Free for one person to use, at home or at work. Rolling it out to a team or company needs a license. Private to you until you share it.";
 }
 function renderNav(){
   const tb=tbSum(["proposed"],false);
@@ -186,6 +186,8 @@ function viewOverview(){
     tile("tbm","Timeback Machine™",tb.n?tb.hrs+" hrs":tg.n?tg.hrs+" hrs":"0",tb.n?"a week ready to approve"+(tb.usd?", about "+money(tb.usd)+" a year":""):tg.n?"a week given back":"Watching this topic for process changes","var(--you)")+
     tile("questions","Open questions",oq.length,oq[0]?oq[0].id+" "+oq[0].text:"None open","var(--acc)")+
     tile("decisions","Decisions made",ds.length,last?"Latest: "+last.decision:"None yet","var(--mkt)")+'</div>';
+  const ls=arr(h.links).filter(x=>x&&ok(x.url));
+  if(ls.length)o+='<section class="card ql"><span class="lab" style="margin-right:6px">Quick links</span>'+ls.slice(0,8).map(x=>'<a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label||x.url)+'</a>').join("")+'</section>';
   const ins=insights();
   o+='<section style="display:grid;gap:12px">'+vh("What this hub sees","Claude's insight from everything on this topic, each with its reasoning.")+
     (ins.map(x=>'<div class="card ins"><span class="tag '+(TONE[x.tone]||"t-info")+'">'+esc(x.label||"Insight")+'</span><div><b>'+esc(x.text)+'</b>'+(x.why?'<p>'+esc(x.why)+'</p>':'')+'</div></div>').join("")||'<p class="empty">The next refresh adds insights.</p>')+'</section>';
@@ -195,8 +197,6 @@ function viewOverview(){
   const ps=arr(h.panels);
   if(ps.length){const L=Object.assign({you:"Yours",offer:"Options on the table",market:"Outside data",adj:"Context only"},h.legend||{});
     o+='<section style="display:grid;gap:12px">'+vh(esc(h.panelsTitle||"Side by side"),esc(h.rulerLede||""))+ps.map(panel).join("")+'<div class="note">'+["you","offer","market","adj"].map(k=>'<span style="margin-right:14px"><i class="k-'+k+'" style="display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px"></i>'+esc(L[k])+'</span>').join("")+'</div></section>'}
-  const ls=arr(h.links).filter(x=>x&&ok(x.url));
-  if(ls.length)o+='<section class="card ql"><span class="lab" style="margin-right:6px">Quick links</span>'+ls.slice(0,8).map(x=>'<a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label||x.url)+'</a>').join("")+'</section>';
   return o;
 }
 function readyHtml(r){let h='<div style="background:var(--okbg);border-radius:10px;padding:10px 12px;display:grid;gap:6px">';
@@ -277,7 +277,7 @@ function viewInventions(){
   let o=vh("Related inventions",piOn()?"Inventions on your Inventions Tracker that come from this topic, and builds here that could be added.":"Builds in this topic that look like your own inventions or creative work.");
   if(!piOn()){
     const hid=S.prefs.piOfferHiddenAt&&(Date.now()-Date.parse(S.prefs.piOfferHiddenAt))<30*864e5;
-    if(!hid)o+='<section class="card" style="border:2px solid var(--gold);display:grid;gap:10px"><h3 style="font-size:19px">You are building something good here.</h3><p style="margin:0;color:var(--muted)">The Inventions Tracker plugin from Doovli documents your inventions and creative builds, dated from your own records. It keeps a prior inventions exhibit ready for any employment agreement, and an Impact Report of what you build at work and the time it gives back. Want to get it and add this work to it?</p><div class="acts"><a class="btn gold" href="https://doovli.app/inventions-tracker.html" target="_blank" rel="noopener">Get the Inventions Tracker, free for personal use</a><button class="btn" type="button" data-pioffer="later">Not now</button></div><p class="note" style="margin:0">Once it is set up, the next refresh lists your inventions here.</p></section>';
+    if(!hid)o+='<section class="card" style="border:2px solid var(--gold);display:grid;gap:10px"><h3 style="font-size:19px">You are building something good here.</h3><p style="margin:0;color:var(--muted)">The Inventions Tracker plugin from Doovli documents your inventions and creative builds, dated from your own records. It keeps a prior inventions exhibit ready for any employment agreement, and an Impact Report of what you build at work and the time it gives back. Want to get it and add this work to it?</p><div class="acts"><a class="btn gold" href="https://doovli.app/inventions-tracker.html" target="_blank" rel="noopener">Get the free Inventions Tracker</a><button class="btn" type="button" data-pioffer="later">Not now</button></div><p class="note" style="margin:0">Once it is set up, the next refresh lists your inventions here.</p></section>';
     o+=cs.length?'<section style="display:grid;gap:10px"><h3 style="font-size:18px">Builds here that could be documented</h3>'+cs.map(c=>'<article class="card"><b>'+esc(c.title)+'</b>'+empTag(c)+(c.why?'<p class="note" style="margin:4px 0 0">'+esc(c.why)+'</p>':'')+'</article>').join("")+'</section>':'<p class="empty">Nothing in this topic looks like an invention yet.</p>';
     return o}
   o+=iv.length?'<div class="tbl"><table><thead><tr><th class="lab" style="width:90px">ID</th><th class="lab">Invention</th><th class="lab" style="width:180px">Type</th><th class="lab" style="width:170px">Goes on</th><th class="lab" style="width:110px">Status</th></tr></thead><tbody>'+iv.map(x=>'<tr><td><span class="tag t-id">'+esc(x.id)+'</span></td><td>'+(ok(x.url)?link(x.url,x.name):esc(x.name))+'</td><td>'+esc(PITYPE[x.type]||x.type||"")+'</td><td>'+(isEmpX(x)?'Impact Report'+(x.employer?'<br><small>'+esc(x.employer)+'</small>':''):'Prior Inventions Exhibit')+'</td><td>'+(x.include==="In"?'<span class="tag t-ok">In</span>':x.include==="Out"?'<span class="tag t-info">Out</span>':'<span class="tag t-warn">To review</span>')+'</td></tr>').join("")+'</tbody></table></div>':'<p class="empty">None of your recorded inventions come from this topic yet.</p>';
